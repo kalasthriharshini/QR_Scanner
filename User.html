@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Stop Status</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+    .card { border: 1px solid #ccc; padding: 20px; border-radius: 10px; display: inline-block; }
+    .status { font-size: 18px; color: green; }
+    .delay { font-size: 18px; color: red; }
+  </style>
+</head>
+<body>
+  <h2>🚍 Bus Status</h2>
+  <div class="card">
+    <p id="busInfo">Loading bus details...</p>
+  </div>
+
+  <script>
+    // Get stop ID from QR link → e.g. ?id=stop1
+    const urlParams = new URLSearchParams(window.location.search);
+    const stopId = urlParams.get("id") || "stop1";
+
+    // Load driver update from localStorage
+    const status = localStorage.getItem(stopId) || "On Time";
+
+    // Display info
+    document.getElementById("busInfo").innerHTML = 
+      `<strong>Bus at ${stopId.toUpperCase()}</strong><br>
+       Status: <span class="${status.includes('Delayed') ? 'delay' : 'status'}">${status}</span>`;
+  </script>
+</body>
+</html>

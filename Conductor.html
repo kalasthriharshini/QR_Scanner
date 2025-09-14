@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Update</title>
+</head>
+<body>
+  <h2>🚍 Driver Panel</h2>
+  
+  <label>Bus Stop ID: </label>
+  <input type="text" id="stopId" placeholder="e.g. stop1"><br><br>
+  
+  <label>Status: </label>
+  <select id="status">
+    <option value="On Time">On Time</option>
+    <option value="Delayed 10 mins">Delayed 10 mins</option>
+    <option value="Delayed 20 mins">Delayed 20 mins</option>
+    <option value="Cancelled">Cancelled</option>
+  </select><br><br>
+
+  <button onclick="updateStatus()">Update</button>
+  <p id="msg"></p>
+
+  <script>
+    function updateStatus() {
+      const stopId = document.getElementById("stopId").value;
+      const status = document.getElementById("status").value;
+
+      if (!stopId) {
+        document.getElementById("msg").innerText = "❌ Please enter Stop ID.";
+        return;
+      }
+
+      // Save to localStorage (temporary storage)
+      localStorage.setItem(stopId, status);
+
+      document.getElementById("msg").innerText = 
+        "✅ Status updated for " + stopId;
+    }
+  </script>
+</body>
+</html>
